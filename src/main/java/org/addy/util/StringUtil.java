@@ -109,8 +109,8 @@ public final class StringUtil {
         var builder = new StringBuilder();
         builder.append(wrapper);
         value.chars().forEach(c -> {
-            builder.append((char) c);
             if (c == wrapper) builder.append(wrapper);
+            builder.append((char) c);
         });
         builder.append(wrapper);
         return builder.toString();
