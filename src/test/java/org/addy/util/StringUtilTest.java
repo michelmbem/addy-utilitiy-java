@@ -73,30 +73,27 @@ class StringUtilTest {
 
     @Test
     void wrapWorks() {
-        assertEquals(null, StringUtil.wrap(null));
-        assertEquals("$$", StringUtil.wrap("", "$"));
-        assertEquals("\"Bonjour\"", StringUtil.wrap("Bonjour", "\""));
+        assertNull(StringUtil.wrap(null));
+        assertEquals("$$", StringUtil.wrap("", '$'));
+        assertEquals("\"Bonjour\"", StringUtil.wrap("Bonjour", '"'));
         assertEquals("'Salut'", StringUtil.wrap("Salut"));
         assertEquals("'Salut l''ami'", StringUtil.wrap("Salut l'ami"));
-        assertEquals("\"Salut l'ami\"", StringUtil.wrap("Salut l'ami", "\""));
-        assertEquals("\"\"\"Bonjour l'ami\"\"\"", StringUtil.wrap("Bonjour l'ami", "\"\"\""));
+        assertEquals("\"Salut l'ami\"", StringUtil.wrap("Salut l'ami", '"'));
     }
 
     @Test
     void unwrapWorks() {
-        assertEquals(null, StringUtil.unwrap(null));
-        assertEquals("", StringUtil.unwrap("", "$"));
-        assertEquals("$$Hello", StringUtil.unwrap("$$Hello", "$$"));
-        assertEquals("Bonjour", StringUtil.unwrap("\"Bonjour\"", "\""));
+        assertNull(StringUtil.unwrap(null));
+        assertEquals("", StringUtil.unwrap("", '$'));
+        assertEquals("Bonjour", StringUtil.unwrap("\"Bonjour\"", '"'));
         assertEquals("Salut", StringUtil.unwrap("'Salut'"));
         assertEquals("Salut l'ami", StringUtil.unwrap("'Salut l''ami'"));
-        assertEquals("Salut l'ami", StringUtil.unwrap("\"Salut l'ami\"", "\""));
-        assertEquals("Bonjour l'ami", StringUtil.unwrap("##Bonjour l'ami##", "##"));
+        assertEquals("Salut l'ami", StringUtil.unwrap("\"Salut l'ami\"", '"'));
     }
 
     @Test
     void camelCaseWorks() {
-        assertEquals(null, StringUtil.camelCase(null));
+        assertNull(StringUtil.camelCase(null));
         assertEquals("", StringUtil.camelCase(""));
         assertEquals("c", StringUtil.camelCase("c"));
         assertEquals("toto", StringUtil.camelCase("toto"));
@@ -106,7 +103,7 @@ class StringUtilTest {
 
     @Test
     void pascalCaseWorks() {
-        assertEquals(null, StringUtil.pascalCase(null));
+        assertNull(StringUtil.pascalCase(null));
         assertEquals("", StringUtil.pascalCase(""));
         assertEquals("C", StringUtil.pascalCase("c"));
         assertEquals("Toto", StringUtil.pascalCase("toto"));
