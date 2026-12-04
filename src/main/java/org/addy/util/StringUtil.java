@@ -106,14 +106,14 @@ public final class StringUtil {
     public static String wrap(String value, char wrapper) {
         if (null == value) return null;
 
-        var builder = new StringBuilder();
-        builder.append(wrapper);
+        var sb = new StringBuilder();
+        sb.append(wrapper);
         value.chars().forEach(c -> {
-            if (c == wrapper) builder.append(wrapper);
-            builder.append((char) c);
+            if (c == wrapper) sb.append(wrapper);
+            sb.append((char) c);
         });
-        builder.append(wrapper);
-        return builder.toString();
+        sb.append(wrapper);
+        return sb.toString();
     }
 
     public static String wrap(String value) {
@@ -127,13 +127,13 @@ public final class StringUtil {
         if (limit < 1 || value.charAt(0) != wrapper || value.charAt(limit) != wrapper)
             return value;
 
-        var builder = new StringBuilder();
+        var sb = new StringBuilder();
         for (int i = 1; i < limit; ++i) {
             char c = value.charAt(i);
-            builder.append(c);
+            sb.append(c);
             if (c == wrapper) ++i;
         }
-        return builder.toString();
+        return sb.toString();
     }
 
     public static String unwrap(String value) {
