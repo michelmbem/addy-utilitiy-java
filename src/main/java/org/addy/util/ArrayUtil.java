@@ -4,7 +4,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 public final class ArrayUtil {
-    private ArrayUtil() {}
+    private ArrayUtil() {
+    }
 
     public static <T> boolean isEmpty(T[] array) {
         return array == null || array.length == 0;
@@ -177,42 +178,6 @@ public final class ArrayUtil {
         return array.length > 0 ? Optional.of(array[0]) : Optional.empty();
     }
 
-    public static <T> T first(T[] array, T defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Boolean first(boolean[] array, boolean defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Character first(char[] array, char defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Byte first(byte[] array, byte defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Short first(short[] array, short defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Integer first(int[] array, int defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Long first(long[] array, long defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Float first(float[] array, float defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
-    public static Double first(double[] array, double defaultValue) {
-        return first(array).orElse(defaultValue);
-    }
-
     public static <T> Optional<T> last(T[] array) {
         return array.length > 0 ? Optional.of(array[array.length - 1]) : Optional.empty();
     }
@@ -249,111 +214,147 @@ public final class ArrayUtil {
         return array.length > 0 ? Optional.of(array[array.length - 1]) : Optional.empty();
     }
 
-    public static <T> T last(T[] array, T defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Boolean last(boolean[] array, boolean defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Character last(char[] array, char defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Byte last(byte[] array, byte defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Short last(short[] array, short defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Integer last(int[] array, int defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Long last(long[] array, long defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Float last(float[] array, float defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static Double last(double[] array, double defaultValue) {
-        return last(array).orElse(defaultValue);
-    }
-
-    public static <T> T requiredFirst(T[] array) {
+    public static <T> T requireFirst(T[] array) {
         return first(array).orElseThrow();
     }
 
-    public static boolean requiredFirst(boolean[] array) {
+    public static boolean requireFirst(boolean[] array) {
         return first(array).orElseThrow();
     }
 
-    public static char requiredFirst(char[] array) {
+    public static char requireFirst(char[] array) {
         return first(array).orElseThrow();
     }
 
-    public static byte requiredFirst(byte[] array) {
+    public static byte requireFirst(byte[] array) {
         return first(array).orElseThrow();
     }
 
-    public static short requiredFirst(short[] array) {
+    public static short requireFirst(short[] array) {
         return first(array).orElseThrow();
     }
 
-    public static int requiredFirst(int[] array) {
+    public static int requireFirst(int[] array) {
         return first(array).orElseThrow();
     }
 
-    public static long requiredFirst(long[] array) {
+    public static long requireFirst(long[] array) {
         return first(array).orElseThrow();
     }
 
-    public static float requiredFirst(float[] array) {
+    public static float requireFirst(float[] array) {
         return first(array).orElseThrow();
     }
 
-    public static double requiredFirst(double[] array) {
+    public static double requireFirst(double[] array) {
         return first(array).orElseThrow();
     }
 
-    public static <T> T requiredLast(T[] array) {
+    public static <T> T requireLast(T[] array) {
         return last(array).orElseThrow();
     }
 
-    public static boolean requiredLast(boolean[] array) {
+    public static boolean requireLast(boolean[] array) {
         return last(array).orElseThrow();
     }
 
-    public static char requiredLast(char[] array) {
+    public static char requireLast(char[] array) {
         return last(array).orElseThrow();
     }
 
-    public static byte requiredLast(byte[] array) {
+    public static byte requireLast(byte[] array) {
         return last(array).orElseThrow();
     }
 
-    public static short requiredLast(short[] array) {
+    public static short requireLast(short[] array) {
         return last(array).orElseThrow();
     }
 
-    public static int requiredLast(int[] array) {
+    public static int requireLast(int[] array) {
         return last(array).orElseThrow();
     }
 
-    public static long requiredLast(long[] array) {
+    public static long requireLast(long[] array) {
         return last(array).orElseThrow();
     }
 
-    public static float requiredLast(float[] array) {
+    public static float requireLast(float[] array) {
         return last(array).orElseThrow();
     }
 
-    public static double requiredLast(double[] array) {
+    public static double requireLast(double[] array) {
         return last(array).orElseThrow();
+    }
+
+    public static <T> T requireFirstElse(T[] array, T defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Boolean requireFirstElse(boolean[] array, boolean defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Character requireFirstElse(char[] array, char defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Byte requireFirstElse(byte[] array, byte defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Short requireFirstElse(short[] array, short defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Integer requireFirstElse(int[] array, int defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Long requireFirstElse(long[] array, long defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Float requireFirstElse(float[] array, float defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static Double requireFirstElse(double[] array, double defaultValue) {
+        return first(array).orElse(defaultValue);
+    }
+
+    public static <T> T requireLastElse(T[] array, T defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Boolean requireLastElse(boolean[] array, boolean defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Character requireLastElse(char[] array, char defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Byte requireLastElse(byte[] array, byte defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Short requireLastElse(short[] array, short defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Integer requireLastElse(int[] array, int defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Long requireLastElse(long[] array, long defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Float requireLastElse(float[] array, float defaultValue) {
+        return last(array).orElse(defaultValue);
+    }
+
+    public static Double requireLastElse(double[] array, double defaultValue) {
+        return last(array).orElse(defaultValue);
     }
 }

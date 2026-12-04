@@ -24,14 +24,14 @@ class CollectionUtilTest {
     }
 
     @Test
-    void firstWithDefaultValueWorks() {
-        assertEquals("zero", CollectionUtil.first(List.of(), "zero"));
+    void requireFirstWorks() {
+        assertEquals("one", CollectionUtil.requireFirst(LIST));
+        assertThrows(NoSuchElementException.class, () -> CollectionUtil.requireFirst(Collections.emptyList()));
     }
 
     @Test
-    void requiredFirstWorks() {
-        assertEquals("one", CollectionUtil.requiredFirst(LIST));
-        assertThrows(NoSuchElementException.class, () -> CollectionUtil.requiredFirst(Collections.emptyList()));
+    void requireFirstElseWorks() {
+        assertEquals("zero", CollectionUtil.requireFirstElse(List.of(), "zero"));
     }
 
     @Test
@@ -40,14 +40,14 @@ class CollectionUtilTest {
     }
 
     @Test
-    void lastWithDefaultValueWorks() {
-        assertEquals("four", CollectionUtil.last(Set.of(), "four"));
+    void requiredLastWorks() {
+        assertEquals("three", CollectionUtil.requireLast(LIST));
+        assertThrows(NoSuchElementException.class, () -> CollectionUtil.requireLast(Collections.emptySet()));
     }
 
     @Test
-    void requiredLastWorks() {
-        assertEquals("three", CollectionUtil.requiredLast(LIST));
-        assertThrows(NoSuchElementException.class, () -> CollectionUtil.requiredLast(Collections.emptySet()));
+    void requireLastElseWorks() {
+        assertEquals("four", CollectionUtil.requireLastElse(Set.of(), "four"));
     }
 
     @Test

@@ -30,29 +30,29 @@ class ArrayUtilTest {
     }
 
     @Test
-    void firstWithDefaultValueWorks() {
-        assertEquals("four", ArrayUtil.first(new String[0], "four"));
-    }
-
-    @Test
     void lastWorks() {
         assertEquals("three", ArrayUtil.last(ARRAY).orElse("zero"));
     }
 
     @Test
-    void lastWithDefaultValueWorks() {
-        assertEquals("four", ArrayUtil.last(new String[0], "four"));
+    void requireFirstWorks() {
+        assertEquals("one", ArrayUtil.requireFirst(ARRAY));
+        assertThrows(NoSuchElementException.class, () -> ArrayUtil.requireFirst(new Object[0]));
     }
 
     @Test
-    void requiredFirstWorks() {
-        assertEquals("one", ArrayUtil.requiredFirst(ARRAY));
-        assertThrows(NoSuchElementException.class, () -> ArrayUtil.requiredFirst(new Object[0]));
+    void requireLastWorks() {
+        assertEquals("three", ArrayUtil.requireLast(ARRAY));
+        assertThrows(NoSuchElementException.class, () -> ArrayUtil.requireLast(new int[] {}));
     }
 
     @Test
-    void requiredLastWorks() {
-        assertEquals("three", ArrayUtil.requiredLast(ARRAY));
-        assertThrows(NoSuchElementException.class, () -> ArrayUtil.requiredLast(new int[] {}));
+    void requireFirstElseWorks() {
+        assertEquals("four", ArrayUtil.requireFirstElse(new String[0], "four"));
+    }
+
+    @Test
+    void requireLastElseWorks() {
+        assertEquals("four", ArrayUtil.requireLastElse(new String[0], "four"));
     }
 }

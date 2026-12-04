@@ -5,7 +5,8 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public final class CollectionUtil {
-    private CollectionUtil() {}
+    private CollectionUtil() {
+    }
 
     public static <T> boolean isEmpty(Collection<T> collection) {
         return collection == null || collection.isEmpty();
@@ -15,15 +16,23 @@ public final class CollectionUtil {
         return collection.stream().findFirst();
     }
 
-    public static <T> T first(Collection<T> collection, T defaultValue) {
-        return first(collection).orElse(defaultValue);
-    }
-
     public static <T> Optional<T> first(Collection<T> collection, Predicate<T> predicate) {
         return collection.stream().filter(predicate).findFirst();
     }
 
-    public static <T> T first(Collection<T> collection, Predicate<T> predicate, T defaultValue) {
+    public static <T> T requireFirst(Collection<T> collection) {
+        return first(collection).orElseThrow();
+    }
+
+    public static <T> T requireFirst(Collection<T> collection, Predicate<T> predicate) {
+        return first(collection, predicate).orElseThrow();
+    }
+
+    public static <T> T requireFirstElse(Collection<T> collection, T defaultValue) {
+        return first(collection).orElse(defaultValue);
+    }
+
+    public static <T> T requireFirstElse(Collection<T> collection, Predicate<T> predicate, T defaultValue) {
         return first(collection, predicate).orElse(defaultValue);
     }
 
@@ -31,32 +40,24 @@ public final class CollectionUtil {
         return collection.stream().reduce(CollectionUtil::alwaysTakeSecond);
     }
 
-    public static <T> T last(Collection<T> collection, T defaultValue) {
-        return last(collection).orElse(defaultValue);
-    }
-
     public static <T> Optional<T> last(Collection<T> collection, Predicate<T> predicate) {
         return collection.stream().filter(predicate).reduce(CollectionUtil::alwaysTakeSecond);
     }
 
-    public static <T> T last(Collection<T> collection, Predicate<T> predicate, T defaultValue) {
-        return last(collection, predicate).orElse(defaultValue);
-    }
-
-    public static <T> T requiredFirst(Collection<T> collection) {
-        return first(collection).orElseThrow();
-    }
-
-    public static <T> T requiredFirst(Collection<T> collection, Predicate<T> predicate) {
-        return first(collection, predicate).orElseThrow();
-    }
-
-    public static <T> T requiredLast(Collection<T> collection) {
+    public static <T> T requireLast(Collection<T> collection) {
         return last(collection).orElseThrow();
     }
 
-    public static <T> T requiredLast(Collection<T> collection, Predicate<T> predicate) {
+    public static <T> T requireLast(Collection<T> collection, Predicate<T> predicate) {
         return last(collection, predicate).orElseThrow();
+    }
+
+    public static <T> T requireLastElse(Collection<T> collection, T defaultValue) {
+        return last(collection).orElse(defaultValue);
+    }
+
+    public static <T> T requireLastElse(Collection<T> collection, Predicate<T> predicate, T defaultValue) {
+        return last(collection, predicate).orElse(defaultValue);
     }
 
     public static <T> List<T> toList(Collection<T> collection) {
@@ -81,7 +82,7 @@ public final class CollectionUtil {
         }
         return result;
     }
-    
+
     private static <T> T alwaysTakeSecond(T first, T second) {
         return second;
     }
