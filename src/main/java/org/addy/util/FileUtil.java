@@ -38,7 +38,8 @@ public final class FileUtil {
         CONTENT_TYPE_TO_EXTENSION = Collections.unmodifiableMap(contentTypeToExtension);
     }
 
-    private FileUtil() {}
+    private FileUtil() {
+    }
 
     public static boolean exists(String path) {
         return (new File(path)).exists();
@@ -119,6 +120,20 @@ public final class FileUtil {
 
     public static String getTempDir() {
         return System.getProperty("java.io.tmpdir");
+    }
+
+    public static String randomFileName(String extension, boolean stripDashes) {
+        String fileName = UUID.randomUUID().toString();
+        if (stripDashes) fileName = fileName.replace("-", "");
+        if (StringUtil.isBlank(extension)) return fileName;
+
+        String normalizedExtension = extension.trim();
+        if (!normalizedExtension.startsWith(".")) normalizedExtension = '.' + normalizedExtension;
+        return fileName + normalizedExtension;
+    }
+
+    public static String randomFileName(String extension) {
+        return randomFileName(extension, true);
     }
 
     public static boolean move(String source, String dest) {
@@ -395,7 +410,8 @@ public final class FileUtil {
             return true;
         }
 
-        default void afterExitingDirectory(File node) {}
+        default void afterExitingDirectory(File node) {
+        }
     }
 
     public static class PatternFilter implements FileFilter {
