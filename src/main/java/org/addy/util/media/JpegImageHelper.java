@@ -9,7 +9,7 @@ import com.drew.metadata.MetadataException;
 import com.drew.metadata.exif.ExifDirectoryBase;
 import com.drew.metadata.exif.ExifIFD0Directory;
 import com.drew.metadata.exif.ExifReader;
-import org.addy.util.FileUtil;
+import org.addy.util.IOUtil;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -28,7 +28,7 @@ public final class JpegImageHelper {
     private JpegImageHelper() {}
 
     public static boolean isJpegFile(String fileName) {
-        return CONTENT_TYPE.equals(FileUtil.getContentType(fileName));
+        return CONTENT_TYPE.equals(IOUtil.getContentType(fileName));
     }
 
     public static ImageOrientation getOrientationFromExif(File file) {

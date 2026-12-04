@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public final class FileUtil {
+public final class IOUtil {
     public static final String DEFAULT_CONTENT_TYPE = "application/octet-stream";
     private static final String CONTENT_TYPES_RESOURCE = "/content-types.properties";
     private static final int DEFAULT_BUFFER_SIZE = 1024 * 8;
@@ -16,7 +16,7 @@ public final class FileUtil {
     static {
         var properties = new Properties();
 
-        try (InputStream input = FileUtil.class
+        try (InputStream input = IOUtil.class
                 .getResourceAsStream(CONTENT_TYPES_RESOURCE)) {
 
             properties.load(input);
@@ -38,7 +38,7 @@ public final class FileUtil {
         CONTENT_TYPE_TO_EXTENSION = Collections.unmodifiableMap(contentTypeToExtension);
     }
 
-    private FileUtil() {
+    private IOUtil() {
     }
 
     public static boolean exists(String path) {

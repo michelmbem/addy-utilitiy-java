@@ -1,6 +1,6 @@
 package org.addy.util.media;
 
-import org.addy.util.FileUtil;
+import org.addy.util.IOUtil;
 import org.junit.jupiter.api.*;
 
 import javax.imageio.ImageIO;
@@ -22,7 +22,7 @@ class ImageHelperTest {
 		String[] names = {"jordan", "daniel"};
 		String[] modifiers = {"corrected", "gs", "sepia", "rotated", "flipped", "bordered", "stripped"};
 		String[] generated = {"tiles", "sprite"};
-		FileFilter filter = new FileUtil.PatternFilter("tenor-frame-\\d+\\.png");
+		FileFilter filter = new IOUtil.PatternFilter("tenor-frame-\\d+\\.png");
 		File file;
 
 		for (String name : names) {
@@ -52,8 +52,8 @@ class ImageHelperTest {
 
 		for (File srcFile : files) {
 			String path = srcFile.getPath();
-			File destFile = new File(FileUtil.changeExtension(
-					path, "-corrected" + FileUtil.getExtension(path)));
+			File destFile = new File(IOUtil.changeExtension(
+					path, "-corrected" + IOUtil.getExtension(path)));
 			JpegImageHelper.correctOrientation(srcFile, destFile);
 			assertTrue(destFile.isFile());
 		}

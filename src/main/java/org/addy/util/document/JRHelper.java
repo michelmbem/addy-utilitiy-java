@@ -13,7 +13,7 @@ import net.sf.jasperreports.json.export.SimpleJsonExporterOutput;
 import net.sf.jasperreports.pdf.JRPdfExporter;
 import net.sf.jasperreports.poi.export.JRXlsExporter;
 import net.sf.jasperreports.swing.JRViewer;
-import org.addy.util.FileUtil;
+import org.addy.util.IOUtil;
 
 import javax.swing.*;
 import java.awt.*;
@@ -83,7 +83,7 @@ public final class JRHelper {
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private static void exportToFile(JasperPrint jPrint, String destPath) throws JRException {
-		Exporter exporter = getExporter(FileUtil.getExtension(destPath).toLowerCase());
+		Exporter exporter = getExporter(IOUtil.getExtension(destPath).toLowerCase());
 		if (exporter != null) {
 			exporter.setExporterInput(new SimpleExporterInput(jPrint));
 			exporter.setExporterOutput(getExporterOutput(destPath));
@@ -123,7 +123,7 @@ public final class JRHelper {
 	}
 
 	private static ExporterOutput getExporterOutput(String path) {
-        return switch (FileUtil.getExtension(path).toLowerCase()) {
+        return switch (IOUtil.getExtension(path).toLowerCase()) {
             case ".jpg", ".jpeg", ".png" -> new SimpleGraphics2DExporterOutput();
             case ".txt", ".csv" -> new SimpleWriterExporterOutput(path);
             case ".json" -> new SimpleJsonExporterOutput(path);

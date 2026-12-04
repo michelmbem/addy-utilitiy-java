@@ -2,7 +2,7 @@ package org.addy.util.document;
 
 import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
 import org.addy.util.ArrayUtil;
-import org.addy.util.FileUtil;
+import org.addy.util.IOUtil;
 import org.apache.pdfbox.io.MemoryUsageSetting;
 import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -125,17 +125,17 @@ public final class PdfHelper {
 
     private static void mergeFile(File file, PDFMergerUtility merger, List<File> generatedFiles) {
         try {
-            String contentType = FileUtil.getContentType(file.getName());
+            String contentType = IOUtil.getContentType(file.getName());
 
             if (CONTENT_TYPE.equals(contentType)) {
                 merger.addSource(file);
             } else if (contentType != null) {
-                File pdfFile = new File(FileUtil.changeExtension(file.getPath(), ".pdf"));
+                File pdfFile = new File(IOUtil.changeExtension(file.getPath(), ".pdf"));
 
                 if (contentType.startsWith("image/"))
                     convertImageToPdf(ImageIO.read(file), pdfFile);
                 else if (contentType.startsWith("text/"))
-                    convertHtmlToPdf(FileUtil.readAllText(file), pdfFile, null);
+                    convertHtmlToPdf(IOUtil.readAllText(file), pdfFile, null);
                 else
                     throw new IllegalArgumentException("Could not convert file to PDF : " + file);
 

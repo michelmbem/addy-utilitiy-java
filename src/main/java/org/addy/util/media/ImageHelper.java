@@ -1,7 +1,7 @@
 package org.addy.util.media;
 
 import org.addy.util.ArrayUtil;
-import org.addy.util.FileUtil;
+import org.addy.util.IOUtil;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -671,9 +671,9 @@ public final class ImageHelper {
      * @throws IOException if the file cannot be read
      */
     public static String toBase64DataURL(File imageFile) throws IOException {
-        byte[] fileBytes = FileUtil.readAllBytes(imageFile);
+        byte[] fileBytes = IOUtil.readAllBytes(imageFile);
         String base64String = Base64.getEncoder().encodeToString(fileBytes);
-        String mimeType = FileUtil.getContentType(imageFile.getName());
+        String mimeType = IOUtil.getContentType(imageFile.getName());
         return "data:" + mimeType + ";base64," + base64String;
     }
 
