@@ -4,7 +4,7 @@ A general purpose utility class library for the Java platform by Addy.
 These include:
 
 * **StringUtil**: A collection of helper methods for string manipulations.
-* **FileUtil**: A collection of IO related helper methods.
+* **IOUtil**: A collection of IO related helper methods.
 * **DateUtil**: A collection of helper methods for date and time manipulations based on *java.util.Date* and *java.util.Calendar*.
 * **ArrayUtil**: A collection of helper methods for array manipulations.
 * **CollectionUtil**: A collection of helper methods for collection manipulations.

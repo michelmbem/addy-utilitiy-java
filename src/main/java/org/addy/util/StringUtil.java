@@ -27,24 +27,20 @@ public final class StringUtil {
         return value == null || value.isBlank();
     }
 
+    public static boolean isLowerCase(String value, Locale locale) {
+        return value != null && value.equals(value.toLowerCase(locale));
+    }
+
     public static boolean isLowerCase(String value) {
-        return value != null && value.chars().allMatch(Character::isLowerCase);
+        return isLowerCase(value, Locale.getDefault());
+    }
+
+    public static boolean isUpperCase(String value, Locale locale) {
+        return value != null && value.equals(value.toUpperCase(locale));
     }
 
     public static boolean isUpperCase(String value) {
-        return value != null && value.chars().allMatch(Character::isUpperCase);
-    }
-
-    public static boolean isAlphabetic(String value) {
-        return value != null && value.chars().allMatch(Character::isAlphabetic);
-    }
-
-    public static boolean isDigits(String value) {
-        return value != null && value.chars().allMatch(Character::isDigit);
-    }
-
-    public static boolean isAlphaNumeric(String value) {
-        return value != null && value.chars().allMatch(Character::isLetterOrDigit);
+        return isUpperCase(value, Locale.getDefault());
     }
 
     public static boolean isNumeric(String value) {
@@ -76,12 +72,12 @@ public final class StringUtil {
     }
 
     public static String padLeft(String value, int length, char padding) {
-        var sb = new StringBuilder(value);
+        if (value == null) return null;
 
+        var sb = new StringBuilder(value);
         while (sb.length() < length) {
             sb.insert(0, padding);
         }
-
         return sb.toString();
     }
 
@@ -90,12 +86,12 @@ public final class StringUtil {
     }
 
     public static String padRight(String value, int length, char padding) {
-        var sb = new StringBuilder(value);
+        if (value == null) return null;
 
+        var sb = new StringBuilder(value);
         while (sb.length() < length) {
             sb.append(padding);
         }
-
         return sb.toString();
     }
 
@@ -143,13 +139,13 @@ public final class StringUtil {
     public static String camelCase(String value) {
         return isEmpty(value)
                 ? value
-                : value.substring(0, 1).toLowerCase() + value.substring(1);
+                : Character.toLowerCase(value.charAt(0)) + value.substring(1);
     }
 
     public static String pascalCase(String value) {
         return isEmpty(value)
                 ? value
-                : value.substring(0, 1).toUpperCase() + value.substring(1);
+                : Character.toUpperCase(value.charAt(0)) + value.substring(1);
     }
 
     public static String[] splitWords(String value) {
