@@ -410,8 +410,7 @@ public final class IOUtil {
             return true;
         }
 
-        default void afterExitingDirectory(File node) {
-        }
+        default void afterExitingDirectory(File node) {}
     }
 
     public static class PatternFilter implements FileFilter {
